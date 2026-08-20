@@ -1,0 +1,6 @@
+{
+  "name": "EduPredict",
+  "description": "ML-Based Student Performance Prediction & Academic Analytics System with explainable AI, risk alerts, and student interventions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
