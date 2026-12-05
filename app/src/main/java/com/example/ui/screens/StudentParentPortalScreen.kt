@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -160,14 +161,20 @@ private fun StudentParentLoginView(
     onLogin: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    LazyColumn(
+    Box(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
             .testTag("student_parent_login_view"),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        contentAlignment = Alignment.TopCenter
     ) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .widthIn(max = 680.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
         item {
             Spacer(modifier = Modifier.height(10.dp))
 
@@ -419,6 +426,7 @@ private fun StudentParentLoginView(
         }
     }
 }
+}
 
 /**
  * Authenticated Read-Only Student & Parent Dashboard View
@@ -468,14 +476,20 @@ private fun StudentParentDashboardView(
         RiskLevel.EXCELLENT -> EmeraldGreen
     }
 
-    LazyColumn(
+    Box(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp)
             .testTag("student_parent_dashboard_view"),
-        contentPadding = PaddingValues(top = 12.dp, bottom = 40.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        contentAlignment = Alignment.TopCenter
     ) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .widthIn(max = 860.dp)
+                .padding(horizontal = 16.dp),
+            contentPadding = PaddingValues(top = 12.dp, bottom = 40.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
         // Read-only Top Profile Bar with GlassCard
         item {
             GlassCard(
@@ -1044,6 +1058,7 @@ private fun StudentParentDashboardView(
             )
         }
     }
+}
 }
 
 @Composable

@@ -63,6 +63,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _currentRole = MutableStateFlow(UserRole.TEACHER)
     val currentRole: StateFlow<UserRole> = _currentRole.asStateFlow()
 
+    // Light / Dark Theme State (Default to Light Mode as requested, with instant toggle)
+    private val _isDarkMode = MutableStateFlow(false)
+    val isDarkMode: StateFlow<Boolean> = _isDarkMode.asStateFlow()
+
+    fun toggleTheme() {
+        _isDarkMode.value = !_isDarkMode.value
+    }
+
+    fun setThemeMode(isDark: Boolean) {
+        _isDarkMode.value = isDark
+    }
+
     // Class Filter ("All Classes", "Grade 10-A", "Grade 10-B", etc.)
     private val _selectedClass = MutableStateFlow("All Classes")
     val selectedClass: StateFlow<String> = _selectedClass.asStateFlow()

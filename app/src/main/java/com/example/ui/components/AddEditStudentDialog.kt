@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -144,10 +146,12 @@ fun AddEditStudentDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
         Surface(
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
             modifier = Modifier
                 .fillMaxWidth(0.95f)
+                .widthIn(max = 640.dp)
                 .padding(vertical = 16.dp)
                 .testTag("dialog_add_edit_student")
         ) {
@@ -251,33 +255,33 @@ fun AddEditStudentDialog(
                             FilterChip(
                                 selected = false,
                                 onClick = { applyRandomArchetype("RANDOM") },
-                                label = { Text("🎲 Random", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text("Random", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 modifier = Modifier.testTag("chip_fill_random")
                             )
                             FilterChip(
                                 selected = false,
                                 onClick = { applyRandomArchetype("HIGH_ACHIEVER") },
-                                label = { Text("⭐ High Achiever", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text("High Achiever", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 colors = FilterChipDefaults.filterChipColors(labelColor = EmeraldGreen),
                                 modifier = Modifier.testTag("chip_fill_high_achiever")
                             )
                             FilterChip(
                                 selected = false,
                                 onClick = { applyRandomArchetype("AVERAGE") },
-                                label = { Text("⚡ Average", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text("Average", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 modifier = Modifier.testTag("chip_fill_average")
                             )
                             FilterChip(
                                 selected = false,
                                 onClick = { applyRandomArchetype("AT_RISK") },
-                                label = { Text("⚠️ At-Risk", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text("At-Risk", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 colors = FilterChipDefaults.filterChipColors(labelColor = CrimsonDanger),
                                 modifier = Modifier.testTag("chip_fill_at_risk")
                             )
                             FilterChip(
                                 selected = false,
                                 onClick = { applyRandomArchetype("ATTENDANCE_DEFICIT") },
-                                label = { Text("📉 Low Attendance", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                label = { Text("Low Attendance", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
                                 colors = FilterChipDefaults.filterChipColors(labelColor = AmberWarning),
                                 modifier = Modifier.testTag("chip_fill_low_attendance")
                             )

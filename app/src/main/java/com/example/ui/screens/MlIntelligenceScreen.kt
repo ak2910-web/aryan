@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -90,12 +91,18 @@ fun MlIntelligenceScreen(
     var selectedClusterFilter by remember { mutableStateOf<StudentClusterArchetype?>(null) }
     var mlopsMetrics by remember { mutableStateOf(MLOpsHealthMetrics()) }
 
-    Column(
+    Box(
         modifier = modifier
             .fillMaxSize()
-            .testTag("ml_intelligence_screen")
+            .testTag("ml_intelligence_screen"),
+        contentAlignment = Alignment.TopCenter
     ) {
-        // SubTab Navigation Row
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .widthIn(max = 860.dp)
+        ) {
+            // SubTab Navigation Row
         ScrollableTabRow(
             selectedTabIndex = selectedSubTab.ordinal,
             edgePadding = 12.dp,
@@ -159,6 +166,7 @@ fun MlIntelligenceScreen(
             }
         }
     }
+}
 }
 
 @Composable

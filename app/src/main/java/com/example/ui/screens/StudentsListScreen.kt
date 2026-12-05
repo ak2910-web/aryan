@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -120,7 +121,7 @@ fun StudentsListScreen(
                         onDismissRequest = { randomMenuExpanded = false }
                     ) {
                         DropdownMenuItem(
-                            text = { Text("🎲 Add Random Student") },
+                            text = { Text("Add Random Student") },
                             leadingIcon = { Icon(Icons.Default.Casino, contentDescription = null) },
                             onClick = {
                                 randomMenuExpanded = false
@@ -130,7 +131,7 @@ fun StudentsListScreen(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("⭐ Add High Achiever") },
+                            text = { Text("Add High Achiever") },
                             leadingIcon = { Icon(Icons.Default.Star, contentDescription = null) },
                             onClick = {
                                 randomMenuExpanded = false
@@ -140,7 +141,7 @@ fun StudentsListScreen(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("⚠️ Add At-Risk Student") },
+                            text = { Text("Add At-Risk Student") },
                             leadingIcon = { Icon(Icons.Default.Warning, contentDescription = null) },
                             onClick = {
                                 randomMenuExpanded = false
@@ -165,12 +166,18 @@ fun StudentsListScreen(
         },
         modifier = modifier.testTag("students_list_screen")
     ) { innerPadding ->
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp)
+                .padding(innerPadding),
+            contentAlignment = Alignment.TopCenter
         ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 840.dp)
+                    .padding(horizontal = 16.dp)
+            ) {
             Spacer(modifier = Modifier.height(12.dp))
 
             // Search Bar
@@ -311,3 +318,5 @@ fun StudentsListScreen(
         }
     }
 }
+}
+
